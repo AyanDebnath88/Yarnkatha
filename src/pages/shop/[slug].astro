@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { whatsappLink } from "../../consts";
+import { whatsappLink, SITE } from "../../consts";
 
 export async function getStaticPaths() {
   const products = await getCollection("products");
@@ -18,13 +18,32 @@ const descriptionParagraphs = description.trim().split(/\n\s*\n/);
 
 const gallery = images.length > 0 ? images : [heroImage];
 const waLink = whatsappLink(whatsappMessage ?? `Hi! I'd like to order "${title}" (₹${price}).`);
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: title,
+  sku,
+  description,
+  image: gallery.map((src) => new URL(src, SITE.domain).toString()),
+  material: materials,
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "INR",
+    price,
+    availability:
+      status === "available" ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+    url: new URL(Astro.url.pathname, SITE.domain).toString(),
+  },
+};
 ---
 
-<Layout title={product.data.seoTitle ?? title} description={product.data.seoDescription} activePage="shop">
+<Layout title={product.data.seoTitle ?? title} description={product.data.seoDescription} activePage="shop" image={heroImage}>
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} slot="head" />
   <div class="max-w-[1280px] mx-auto px-5 sm:px-20 py-12 sm:py-20 grid sm:grid-cols-2 gap-8 sm:gap-16">
     <div class="grid grid-cols-1 gap-3">
       {gallery.map((src) => (
-        <img src={src} alt={title} class="w-full aspect-[4/5] object-cover rounded-[2px]" />
+        <img src={src} alt={title} class="w-full aspect-[4/5] object-cover rounded-[2px] img-edge" />
       ))}
     </div>
 
@@ -43,7 +62,7 @@ const waLink = whatsappLink(whatsappMessage ?? `Hi! I'd like to order "${title}"
               Buy Now
             </a>
           ) : (
-            <span class="btn flex-1 justify-center text-ink-45 border-line">
+            <span class="btn flex-1 justify-center text-ink-70 border-line">
               Payment link coming soon
             </span>
           )}
@@ -52,7 +71,7 @@ const waLink = whatsappLink(whatsappMessage ?? `Hi! I'd like to order "${title}"
           </a>
         </div>
       ) : (
-        <p class="btn inline-flex mb-10 text-ink-45 border-line">This piece has been sold</p>
+        <p class="btn inline-flex mb-10 text-ink-70 border-line">This piece has been sold</p>
       )}
 
       <div class="text-ink-70 text-sm mb-8 [&>p]:mb-3">

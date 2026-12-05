@@ -10,11 +10,11 @@ Legend: ✅ done · 🟡 partial · ⛔ blocked (needs an account/service the us
 2. Core website functions (nav, forms, buttons) — 🟡 manually spot-checked (shop grid, product detail, Buy Now/WhatsApp buttons) during the photo-shoot update. No systematic click-through yet.
 
 ## Mobile UX
-3. Mobile experience — ⬜ not tested. Site is Tailwind-responsive by construction, not verified on real breakpoints.
+3. Mobile experience — 🟡 partial. Tested at 375px: found + fixed nav missing Our Story/Care Guide/Contact links entirely below 640px (now a proper menu). Full page-by-page 320-768px sweep not done.
 4. Mobile checkout — ⛔ blocked. No Razorpay account yet — "Buy Now" shows "Payment link coming soon."
 
 ## SEO
-5. Crawl for SEO issues — 🟡 partial. `seoTitle`/`seoDescription` per product, `site` set in `astro.config.mjs` (yarnkatha.com), `sitemap-index.xml` + `robots.txt` live. Still no canonical tags.
+5. Crawl for SEO issues — ✅ done 2026-12-05. `seoTitle`/`seoDescription` per product (deduped — no more identical boilerplate closing line across all 11 products), canonical tag + OG/Twitter meta on every page, Product JSON-LD schema on product pages, `sitemap-index.xml` + `robots.txt` live. Also fixed a real bug found in this pass: product pages were rendering a duplicated "· Yarnkatha" in the `<title>` tag.
 6. Organic search health — N/A — site isn't live on a domain yet, no search traffic to review.
 
 ## Product Pages
@@ -45,7 +45,7 @@ Legend: ✅ done · 🟡 partial · ⛔ blocked (needs an account/service the us
 17. Forms/customer data handling — 🟡 partial. Site itself stores nothing (no DB, static host) — checkout/payment data goes to Razorpay, shipping data to Shiprocket, order records to the user's own Google Sheet. **Gap: no Privacy Policy page yet disclosing this third-party data flow** — needed before go-live, flagged in CHECKLIST.md.
 
 ## Accessibility
-18. Basic accessibility — ⬜ not audited. Images have `alt={title}`; contrast/keyboard-nav/focus states not checked.
+18. Basic accessibility — ✅ audited + fixed 2026-12-05. Found & fixed: mobile nav exposed only "Shop" (Our Story/Care Guide/Contact unreachable <640px) — added native `<details>` menu; 4 instances of `ink-45`/`oat/40` text failing WCAG AA contrast (2.6-3.0:1) — bumped to `ink-70`/`oat/70`; footer eyebrow text borderline-failing (4.41:1) — bumped to `oat/60`; no global `prefers-reduced-motion` guard — added. Native focus ring confirmed present (browser default, unmodified). Images have `alt={title}`.
 
 ## Conversion Optimization
 19. Conversion friction — ⬜ no live traffic yet to analyze.

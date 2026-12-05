@@ -85,6 +85,20 @@
     font-family: "Poppins", sans-serif;
     font-size: 14px;
     color: var(--ink);
+    padding-block: 4px;
+  }
+
+  .img-edge {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] summary svg {
+    transform: rotate(180deg);
   }
 
   .btn {
@@ -121,5 +135,16 @@
 
   .font-mono {
     font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

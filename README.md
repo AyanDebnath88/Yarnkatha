@@ -35,10 +35,33 @@ This is a local-Windows-only quirk — Cloudflare Pages builds on Linux, where
 - `src/content/products/products.yaml` — every live product, one file (see `content.config.ts` for the schema each entry must match)
 - `src/pages/` — Home, Shop, Product detail (`shop/[slug].astro`), About, FAQ (legal disclosures live here)
 - `public/products/<category>/<slug>/` — processed product images, grouped by category folder (`potli`, `bag`, `doily`, `scarf`, `shawl`, `accessory`, ...), referenced by plain URL path in each product's frontmatter
-- `scripts/` — Node scripts for Razorpay payment links, Shiprocket orders/labels, and the Google Sheet tracker
+- `scripts/` — Node scripts for Razorpay payment links, Shiprocket orders/labels, and the Google Sheet tracker; `export_catalog.py`/`sync_catalog.py` for the price/description CRM below
+- `catalog/products.xlsx` — spreadsheet mirror of every SKU for price/description/status edits (see CRM section below)
 - `apps-script/OrderTracker.gs` — paste into the Google Sheet's Apps Script editor (see comment header in that file)
 - `new-products/` — flat drop folder (git-ignored). Drop any image files loose here, any filenames, no subfolders needed — Claude identifies each by looking at it and sorts them out, same as the first WhatsApp photo batch. `new-products/_published/` is where originals get archived after a product goes live (also flat).
 - `ready-to-post/` — drafted Instagram/WhatsApp content per product, for manual posting (git-ignored)
+
+## Price/description CRM (catalog/products.xlsx)
+
+`catalog/products.xlsx` is a spreadsheet mirror of every SKU — edit price,
+title, status (available/sold), description, SEO copy, or care instructions
+there instead of hand-editing YAML.
+
+- **Change a price or description:** open `catalog/products.xlsx`, edit the
+  cell, save, then run `python scripts/sync_catalog.py`. It writes the
+  change into `products.yaml`, prints exactly what changed, and the dev/live
+  site picks it up on the next build. Commit + push after.
+- **Refresh the spreadsheet** (after adding a new product the normal way, or
+  hand-editing `products.yaml`): `python scripts/export_catalog.py`.
+  This overwrites the spreadsheet from the yaml — run `sync_catalog.py`
+  first if you have unsynced spreadsheet edits, or they'll be lost.
+- The spreadsheet can't create a brand-new SKU by itself (a new product
+  still needs an image folder via the listing pipeline below) — a row with
+  no matching `id` in `products.yaml` is skipped with a warning, not
+  silently added.
+- Uses `openpyxl`/`PyYAML` (already on this machine from the watermark
+  pipeline) — no Node dependency added, so this can't reintroduce the
+  `xlsx` npm package's unpatched prototype-pollution/ReDoS CVEs.
 
 ## The listing pipeline (new product → live on site)
 

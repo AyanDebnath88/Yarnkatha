@@ -1,6 +1,10 @@
 # All products live in this one file instead of one .md per product —
 # keeps the catalog scannable as it grows. Add a new product by appending
 # an entry here; see content.config.ts for the schema each entry must match.
+#
+# Price/description/status edits: use catalog/products.xlsx and
+# `python scripts/sync_catalog.py` instead of hand-editing this file where
+# possible — see README for the CRM workflow.
 
 - id: floral-granny-scarf
   title: "Cream Granny-Square Floral Scarf"
@@ -20,7 +24,7 @@
     what you see is what ships.
   cardBlurb: "Granny-square floral scarf, hand-tied fringe and pom-poms."
   seoTitle: "Handmade Crochet Floral Scarf — Cream & Red | Yarnkatha"
-  seoDescription: "Hand-crocheted granny-square scarf with red crochet flowers, green leaves, and a long fringe. One of one, made in India."
+  seoDescription: "Cream granny-square crochet scarf with hand-stitched red flowers, green leaves, and a long tasselled fringe — handmade in India, ready to gift."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-09-30
 
@@ -42,7 +46,7 @@
     exact finishing.
   cardBlurb: "Small crochet flowers, red/cream and ivory rose."
   seoTitle: "Handmade Crochet Flower Appliques | Yarnkatha"
-  seoDescription: "Small hand-crocheted flower appliques in red, cream, and ivory. Made in India."
+  seoDescription: "Hand-crocheted flower appliques in red, cream, and ivory — small, versatile pieces for brooches, hair clips, or craft projects, made in India."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-09-30
 
@@ -63,7 +67,7 @@
     bridal-ready, made to be seen.
   cardBlurb: "Gold-thread potli over satin, all-gold bead trim."
   seoTitle: "Handmade Crochet Gold Potli Bag, Gold Beads | Yarnkatha"
-  seoDescription: "Hand-crocheted gold-thread potli bag over satin lining with a gold bead trim. One of one, made in India."
+  seoDescription: "Gold-thread crochet potli bag over satin with an all-gold bead trim — festive, bridal-ready, hand-crocheted in small batches in India."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -84,7 +88,7 @@
     bridal-ready, made to be seen.
   cardBlurb: "Gold-thread potli over satin, scattered pearls."
   seoTitle: "Handmade Crochet Gold Potli Bag, Pearls | Yarnkatha"
-  seoDescription: "Hand-crocheted gold-thread potli bag over satin lining with pearl beads. One of one, made in India."
+  seoDescription: "Gold-thread crochet potli bag over satin lining, scattered with pearl beads — handmade in India, ready for your next celebration."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -107,7 +111,7 @@
     Soft, bridal-ready, ready to carry.
   cardBlurb: "Ivory shell-stitch potli, scattered pearl beads."
   seoTitle: "Handmade Crochet Ivory Pearl Potli Bag | Yarnkatha"
-  seoDescription: "Hand-crocheted ivory potli bag with pearl beads, shell-stitch texture. One of one, made in India."
+  seoDescription: "Ivory shell-stitch crochet potli bag with scattered pearl beads and beaded drawstrings — handmade in India, ships in 3-5 days."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -128,7 +132,7 @@
     drawstrings. Compact and sturdy, ready to wear.
   cardBlurb: "Tapestry-pattern sling bag, maroon and green zigzag."
   seoTitle: "Handmade Crochet Tapestry Sling Bag | Yarnkatha"
-  seoDescription: "Hand-crocheted maroon and green tapestry-pattern sling bag with tasselled drawstrings. One of one, made in India."
+  seoDescription: "Maroon and forest-green tapestry-crochet sling bag with tasselled drawstrings — compact, sturdy, handmade in India."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -150,7 +154,7 @@
     easy to throw on over anything. One piece, already made.
   cardBlurb: "Triangular shawl, open stitch, long knotted fringe."
   seoTitle: "Handmade Crochet Triangle Shawl — Black | Yarnkatha"
-  seoDescription: "Hand-crocheted black triangular shawl with a long fringe. One of one, made in India."
+  seoDescription: "Black hand-crocheted triangle shawl in an open stitch with a long knotted fringe — easy everyday layering, handmade in India."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-09-30
 
@@ -172,7 +176,7 @@
     floral-stitch fill. Ready to use as a table centrepiece or shelf accent.
   cardBlurb: "Six-point star mat, cream and mustard."
   seoTitle: "Handmade Crochet Star Table Mat | Yarnkatha"
-  seoDescription: "Hand-crocheted star-shaped table mat in cream and mustard cotton yarn. One of one, made in India."
+  seoDescription: "Cream and mustard crochet star table mat in cotton yarn — handmade in India, a small-batch piece for your table or shelf."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-09-30
 
@@ -193,7 +197,7 @@
     matching amber bead on the drawstring. Everyday-sized, ready to use.
   cardBlurb: "Black bucket bag, top handle, multicolour bead trim."
   seoTitle: "Handmade Crochet Bucket Bag — Black with Beads | Yarnkatha"
-  seoDescription: "Hand-crocheted black bucket bag with a top handle and multicoloured wooden bead trim. One of one, made in India."
+  seoDescription: "Black hand-crocheted bucket bag with a top handle and multicoloured wooden bead trim — everyday-sized, handmade in India."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -216,7 +220,7 @@
     closed. Festive, compact, ready to carry.
   cardBlurb: "Silver beaded potli, fully studded drawstring bag."
   seoTitle: "Handmade Crochet Silver Beaded Potli Bag | Yarnkatha"
-  seoDescription: "Hand-crocheted silver potli bag studded with metal beads. One of one, made in India."
+  seoDescription: "Silver crochet potli bag fully studded with metal beads — festive, compact, hand-crocheted in small batches in India."
   careInstructions: "Spot clean only, avoid water. Store flat."
   publishedAt: 2026-09-30
 
@@ -238,6 +242,131 @@
     Ready to top a table or shelf.
   cardBlurb: "Layered sunflower doily, rust and forest green."
   seoTitle: "Handmade Crochet Sunflower Doily | Yarnkatha"
-  seoDescription: "Hand-crocheted sunflower-shaped table doily in rust and green cotton yarn. One of one, made in India."
+  seoDescription: "Layered sunflower-shaped crochet doily in rust, cream, and forest green cotton — handmade in India, ready for your table or shelf."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-09-30
+
+- id: cream-maroon-baby-dress
+  title: "Cream & Maroon Scallop-Trim Baby Dress"
+  sku: "QS-2026-010"
+  tier: "quick-ship"
+  price: 900
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/cream-maroon-baby-dress/hero.jpg"
+  images:
+    - "/products/baby/cream-maroon-baby-dress/hero.jpg"
+    - "/products/baby/cream-maroon-baby-dress/2.jpg"
+  description: |
+    A cream crochet baby dress with a deep maroon trim, worked in a circular
+    fan-stitch skirt with a scalloped edge and gathered at the waist with a
+    matching maroon tie. One piece, already made — what you see is what ships.
+  cardBlurb: "Circular fan-stitch baby dress, cream and maroon."
+  seoTitle: "Handmade Crochet Baby Dress — Cream & Maroon | Yarnkatha"
+  seoDescription: "Cream and maroon crochet baby dress with a scalloped fan-stitch skirt and tie waist — handmade in India, ready to ship."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05
+
+- id: pink-green-baby-dress
+  title: "Pink & Green Ruffle Baby Dress"
+  sku: "QS-2026-011"
+  tier: "quick-ship"
+  price: 950
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/pink-green-baby-dress/hero.jpg"
+  images:
+    - "/products/baby/pink-green-baby-dress/hero.jpg"
+    - "/products/baby/pink-green-baby-dress/2.jpg"
+  description: |
+    A white crochet baby dress bodice with green trim and pom-pom ties,
+    topped over a skirt of layered pink and green crochet ruffle-flowers.
+    One piece, already made — what you see is what ships.
+  cardBlurb: "White bodice, layered pink-green ruffle-flower skirt."
+  seoTitle: "Handmade Crochet Baby Dress — Pink & Green | Yarnkatha"
+  seoDescription: "White crochet baby dress with a layered pink and green ruffle-flower skirt and pom-pom ties — handmade in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05
+
+- id: striped-baby-romper
+  title: "Red & Yellow Striped Baby Romper"
+  sku: "QS-2026-012"
+  tier: "quick-ship"
+  price: 450
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/striped-baby-romper/hero.jpg"
+  images:
+    - "/products/baby/striped-baby-romper/hero.jpg"
+  description: |
+    A hand-crocheted baby romper in red and pale-yellow stripes, with long
+    sleeves and full legs. Small and soft, made as a newborn piece or
+    keepsake. One piece, already made — what you see is what ships.
+  cardBlurb: "Striped red and yellow full-sleeve baby romper."
+  seoTitle: "Handmade Crochet Baby Romper — Red & Yellow | Yarnkatha"
+  seoDescription: "Red and yellow striped hand-crocheted baby romper with long sleeves and legs — a soft keepsake piece, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05
+
+- id: red-rose-appliques-set
+  title: "Red Rose Crochet Appliques, Set of 4"
+  sku: "QS-2026-013"
+  tier: "quick-ship"
+  price: 220
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/red-rose-appliques-set/hero.jpg"
+  images:
+    - "/products/baby/red-rose-appliques-set/hero.jpg"
+    - "/products/baby/red-rose-appliques-set/2.jpg"
+  description: |
+    Four hand-crocheted red rose appliques with olive-green leaf centres,
+    each on a long cream crochet cord. Use as hair accessories, bag charms,
+    or sew-on appliques. One set, already made — what you see is what ships.
+  cardBlurb: "Set of 4 red rose appliques on cream cords."
+  seoTitle: "Handmade Crochet Red Rose Appliques | Yarnkatha"
+  seoDescription: "Set of 4 hand-crocheted red rose appliques on cream cords — versatile hair clips or sew-on pieces, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05
+
+- id: cream-floral-baby-top
+  title: "Cream Floral Granny-Square Baby Top"
+  sku: "QS-2026-014"
+  tier: "quick-ship"
+  price: 1100
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/cream-floral-baby-top/hero.jpg"
+  images:
+    - "/products/baby/cream-floral-baby-top/hero.jpg"
+    - "/products/baby/cream-floral-baby-top/2.jpg"
+  description: |
+    A sleeveless baby top built from cream granny squares, each centred with
+    a red and olive-green crochet flower, finished with a scalloped edge and
+    side ties. One piece, already made — what you see is what ships.
+  cardBlurb: "Granny-square baby top, red-green flower motif."
+  seoTitle: "Handmade Crochet Baby Top — Granny-Square | Yarnkatha"
+  seoDescription: "Cream granny-square crochet baby top with red and green flower motifs and side ties — handmade in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05
+
+- id: sunflower-baby-skirt
+  title: "Green & Yellow Sunflower Baby Skirt"
+  sku: "QS-2026-015"
+  tier: "quick-ship"
+  price: 1200
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/sunflower-baby-skirt/hero.jpg"
+  images:
+    - "/products/baby/sunflower-baby-skirt/hero.jpg"
+    - "/products/baby/sunflower-baby-skirt/2.jpg"
+  description: |
+    A green crochet baby skirt with an openwork waistband and rows of yellow
+    sunflower appliques with red centres, finished with a drawstring tie.
+    One piece, already made — what you see is what ships.
+  cardBlurb: "Green skirt with yellow sunflower appliques."
+  seoTitle: "Handmade Crochet Baby Skirt — Sunflower | Yarnkatha"
+  seoDescription: "Green hand-crocheted baby skirt with yellow sunflower appliques and a drawstring waist — handmade in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-05

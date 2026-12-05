@@ -7,14 +7,18 @@ Status as of 2026-10-01.
 ## Claude's queue (no account needed, can build now)
 
 - [x] `sitemap.xml` + `robots.txt` + `site` in `astro.config.mjs` — done, domain is yarnkatha.com
-- [x] `npm audit` — done, 0 vulnerabilities
+- [x] `npm audit` — done, 0 vulnerabilities (re-verified 2026-12-05, patched new CVEs found in astro/vite/zod/undici/source-map-js since Oct 1)
+- [x] Product SEO pass — done 2026-12-05. New `product-seo-writer` skill (`.claude/skills/product-seo-writer/`), deduped all 11 seoDescriptions (were ending on identical boilerplate), added canonical tags + OG/Twitter meta + Product JSON-LD schema, fixed a double-brand `<title>` bug found along the way.
+- [x] Basic accessibility + UI polish pass — done 2026-12-05. Fixed: mobile nav missing 3 of 4 links below 640px (native `<details>` menu added), 4 instances of text failing WCAG AA contrast, no `prefers-reduced-motion` guard, borderline footer contrast, image edge consistency. See AUDIT.md item 18 for detail.
+- [x] Price/description CRM — done 2026-12-05. `catalog/products.xlsx` + `scripts/sync_catalog.py` / `export_catalog.py` (Python/openpyxl, no new Node deps). Edit the spreadsheet, run sync, site updates. See README "Price/description CRM".
 - [ ] Write a Privacy Policy page — discloses Razorpay (payment data), Shiprocket (shipping data), Google Sheet (order records) as the three places customer data actually goes. Site itself has no DB and stores nothing.
-- [ ] Basic accessibility pass — alt text, contrast, focus states, keyboard nav
-- [ ] Lighthouse/page-speed pass on home, shop, product, checkout-stub
+- [ ] Lighthouse/page-speed pass on home, shop, product, checkout-stub — not run yet
+- [ ] Full 320-768px responsive sweep page-by-page — only nav was tested/fixed so far, not every section
 - [ ] Decide w/ you: category filter UI on `/shop` (potli/bag/doily/scarf/shawl) — have 11 products, borderline worth it yet
 - [ ] Decide w/ you: site search — same, borderline at this catalog size
 - [ ] Draft Instagram caption + hashtags + WhatsApp catalog text per live product (`ready-to-post/<slug>/`) — not started
 - [ ] Wire GA4/Meta Pixel into `Layout.astro` — blocked on you creating the accounts, give me the IDs
+- [x] 6 new baby-wear items listed 2026-12-05 (SKU QS-2026-010 through 015, `public/products/baby/`) — **prices are my estimates based on comparable catalog items, not your real numbers.** Open `catalog/products.xlsx`, fix the `price` (and `materials` — I guessed acrylic yarn for all 6) column, run `python scripts/sync_catalog.py`. Also still missing: real size/age-range per item (not in schema yet — tell me if you want a `sizeGuide` field filled in).
 
 ## Your queue (needs an account only you can create)
 

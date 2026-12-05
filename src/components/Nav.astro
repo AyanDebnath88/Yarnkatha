@@ -21,5 +21,34 @@ const { activePage } = Astro.props;
     <a href="/faq#care" class="navlink">Care Guide</a>
     <a href="/faq#grievance" class="navlink">Contact</a>
   </div>
-  <a href="/shop" class="sm:hidden navlink">Shop</a>
+  <details class="sm:hidden relative" id="mobile-menu">
+    <summary class="navlink list-none flex items-center gap-2 cursor-pointer [&::-webkit-details-marker]:hidden">
+      Menu
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="transition-transform">
+        <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </summary>
+    <div class="absolute right-0 top-[calc(100%+12px)] bg-oat border border-line shadow-lg flex flex-col min-w-[180px] py-2 z-10">
+      <a href="/shop" class="navlink px-4 py-3 hover:bg-oat-2">Shop</a>
+      <a href="/about" class="navlink px-4 py-3 hover:bg-oat-2">Our Story</a>
+      <a href="/faq#care" class="navlink px-4 py-3 hover:bg-oat-2">Care Guide</a>
+      <a href="/faq#grievance" class="navlink px-4 py-3 hover:bg-oat-2">Contact</a>
+    </div>
+  </details>
 </nav>
+
+<script>
+  const menu = document.getElementById("mobile-menu") as HTMLDetailsElement | null;
+  if (menu) {
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  }
+</script>
