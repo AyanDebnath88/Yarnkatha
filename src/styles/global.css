@@ -113,6 +113,11 @@
     border: 1px solid currentColor;
     background: none;
     cursor: pointer;
+    transition: transform 160ms ease-out;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
   }
 
   /* Photo placeholder shot-list caption — remove once the real photo is in */

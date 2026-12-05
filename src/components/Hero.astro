@@ -2,28 +2,32 @@
 import GhostMark from "./GhostMark.astro";
 
 interface Props {
-  /** Real product photo — overrides the default studio-throw backdrop. */
+  /** Single fixed backdrop — bypasses the carousel. */
   image?: string;
+  /** Backdrops to crossfade through. First frame is also the no-JS/reduced-motion fallback. */
+  images?: string[];
 }
-const { image = "/hero/throw.jpg" } = Astro.props;
+const { image, images } = Astro.props;
+const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg"];
 ---
 
 <section
   class="relative h-[560px] sm:h-[820px] overflow-hidden flex items-end"
-  style={{ backgroundImage: `url(${image})`, backgroundSize: "cover", backgroundPosition: "center" }}
+  style={{ backgroundImage: `url(${frames[0]})`, backgroundSize: "cover", backgroundPosition: "center" }}
 >
+  <canvas
+    id="hero-canvas"
+    data-frames={JSON.stringify(frames)}
+    class="absolute inset-0 w-full h-full pointer-events-none"
+    aria-hidden="true"
+  ></canvas>
+
   <svg class="absolute inset-0 w-full h-full opacity-15" aria-hidden="true">
     <filter id="grain">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence>
     </filter>
     <rect width="100%" height="100%" filter="url(#grain)"></rect>
   </svg>
-
-  <canvas
-    id="hero-fiber-canvas"
-    class="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen opacity-70"
-    aria-hidden="true"
-  ></canvas>
 
   <div
     class="absolute inset-0"
@@ -58,16 +62,15 @@ const { image = "/hero/throw.jpg" } = Astro.props;
 <script>
   import * as THREE from "three";
 
-  const canvas = document.getElementById("hero-fiber-canvas") as HTMLCanvasElement | null;
-  const section = canvas?.parentElement;
+  const canvas = document.getElementById("hero-canvas") as HTMLCanvasElement | null;
+  const section = canvas?.parentElement as HTMLElement | null;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (canvas && section && !reduceMotion) {
-    try {
-      initFibers(canvas, section);
-    } catch {
-      // WebGL unavailable — static image + grain overlay already covers this.
-    }
+    const frames: string[] = JSON.parse(canvas.dataset.frames || "[]");
+    initHero(canvas, section, frames).catch(() => {
+      // WebGL unavailable or a frame failed to load — the CSS backdrop already covers this.
+    });
   }
 
   function makeMoteTexture() {
@@ -84,15 +87,98 @@ const { image = "/hero/throw.jpg" } = Astro.props;
     return new THREE.CanvasTexture(c);
   }
 
-  function initFibers(canvas: HTMLCanvasElement, section: HTMLElement) {
+  function loadTexture(loader: THREE.TextureLoader, src: string): Promise<THREE.Texture> {
+    return new Promise((resolve, reject) => {
+      loader.load(
+        src,
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          resolve(tex);
+        },
+        undefined,
+        reject
+      );
+    });
+  }
+
+  /** CSS `background-size: cover` equivalent for a texture's repeat/offset. */
+  function setCoverUv(repeat: THREE.Vector2, offset: THREE.Vector2, image: { width: number; height: number }, viewAspect: number) {
+    const imageAspect = image.width / image.height;
+    if (viewAspect < imageAspect) {
+      repeat.set(viewAspect / imageAspect, 1);
+    } else {
+      repeat.set(1, imageAspect / viewAspect);
+    }
+    offset.set((1 - repeat.x) / 2, (1 - repeat.y) / 2);
+  }
+
+  function easeInOutQuad(t: number) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  async function initHero(canvas: HTMLCanvasElement, section: HTMLElement, frames: string[]) {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
     camera.position.z = 40;
 
     const scene = new THREE.Scene();
 
+    // --- Crossfading cover-fit backdrop plane ---
+    const loader = new THREE.TextureLoader();
+    const texA = await loadTexture(loader, frames[0]);
+    const texB = frames.length > 1 ? await loadTexture(loader, frames[1]) : texA;
+
+    const planeMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        texA: { value: texA },
+        texB: { value: texB },
+        repeatA: { value: new THREE.Vector2(1, 1) },
+        offsetA: { value: new THREE.Vector2(0, 0) },
+        repeatB: { value: new THREE.Vector2(1, 1) },
+        offsetB: { value: new THREE.Vector2(0, 0) },
+        mixFactor: { value: 0 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D texA, texB;
+        uniform vec2 repeatA, offsetA, repeatB, offsetB;
+        uniform float mixFactor;
+        varying vec2 vUv;
+        void main() {
+          vec4 colorA = texture2D(texA, vUv * repeatA + offsetA);
+          vec4 colorB = texture2D(texB, vUv * repeatB + offsetB);
+          gl_FragColor = mix(colorA, colorB, mixFactor);
+        }
+      `,
+      depthWrite: false,
+    });
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), planeMaterial);
+    plane.position.z = -15;
+    scene.add(plane);
+
+    let currentIndex = 0;
+    let nextIndex = frames.length > 1 ? 1 : 0;
+    let nextTexReady = frames.length > 1;
+    let viewAspect = 1;
+
+    function applyCover() {
+      setCoverUv(planeMaterial.uniforms.repeatA.value, planeMaterial.uniforms.offsetA.value, texA.image, viewAspect);
+    }
+    applyCover();
+    if (frames.length > 1) {
+      setCoverUv(planeMaterial.uniforms.repeatB.value, planeMaterial.uniforms.offsetB.value, texB.image, viewAspect);
+    }
+
+    // --- Floating fiber motes ---
     const COUNT = 60;
     const basePositions = new Float32Array(COUNT * 3);
     const phases = new Float32Array(COUNT);
@@ -107,7 +193,7 @@ const { image = "/hero/throw.jpg" } = Astro.props;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(basePositions.slice(), 3));
 
-    const material = new THREE.PointsMaterial({
+    const moteMaterial = new THREE.PointsMaterial({
       size: 0.5,
       map: makeMoteTexture(),
       color: 0xf2ede6,
@@ -116,8 +202,7 @@ const { image = "/hero/throw.jpg" } = Astro.props;
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
-
-    const points = new THREE.Points(geometry, material);
+    const points = new THREE.Points(geometry, moteMaterial);
     scene.add(points);
 
     let pointerX = 0;
@@ -133,16 +218,70 @@ const { image = "/hero/throw.jpg" } = Astro.props;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+
+      viewAspect = w / h;
+      const vFov = (camera.fov * Math.PI) / 180;
+      const distance = camera.position.z - plane.position.z;
+      const frustumHeight = 2 * distance * Math.tan(vFov / 2);
+      plane.scale.set(frustumHeight * viewAspect, frustumHeight, 1);
+
+      setCoverUv(planeMaterial.uniforms.repeatA.value, planeMaterial.uniforms.offsetA.value, texA.image, viewAspect);
+      if (nextTexReady) {
+        setCoverUv(planeMaterial.uniforms.repeatB.value, planeMaterial.uniforms.offsetB.value, planeMaterial.uniforms.texB.value.image, viewAspect);
+      }
     }
     resize();
     window.addEventListener("resize", resize);
+
+    // --- Carousel timing (marketing-category motion: slow hold, gentle crossfade) ---
+    const HOLD_MS = 5500;
+    const FADE_MS = 1100;
+    let holdElapsed = 0;
+    let fadeElapsed = 0;
+    let fading = false;
+
+    function updateCarousel(dtMs: number) {
+      if (frames.length <= 1) return;
+      if (!fading) {
+        holdElapsed += dtMs;
+        if (holdElapsed >= HOLD_MS && nextTexReady) {
+          fading = true;
+          fadeElapsed = 0;
+        }
+      } else {
+        fadeElapsed += dtMs;
+        const t = Math.min(fadeElapsed / FADE_MS, 1);
+        planeMaterial.uniforms.mixFactor.value = easeInOutQuad(t);
+        if (t >= 1) {
+          currentIndex = nextIndex;
+          nextIndex = (nextIndex + 1) % frames.length;
+          planeMaterial.uniforms.texA.value = planeMaterial.uniforms.texB.value;
+          planeMaterial.uniforms.repeatA.value.copy(planeMaterial.uniforms.repeatB.value);
+          planeMaterial.uniforms.offsetA.value.copy(planeMaterial.uniforms.offsetB.value);
+          planeMaterial.uniforms.mixFactor.value = 0;
+          fading = false;
+          holdElapsed = 0;
+          nextTexReady = false;
+          loadTexture(loader, frames[nextIndex])
+            .then((tex) => {
+              planeMaterial.uniforms.texB.value = tex;
+              setCoverUv(planeMaterial.uniforms.repeatB.value, planeMaterial.uniforms.offsetB.value, tex.image, viewAspect);
+              nextTexReady = true;
+            })
+            .catch(() => {});
+        }
+      }
+    }
 
     const clock = new THREE.Clock();
     let frameId: number;
 
     function animate() {
       frameId = requestAnimationFrame(animate);
+      const dt = clock.getDelta();
       const t = clock.getElapsedTime();
+
+      updateCarousel(dt * 1000);
 
       const pos = geometry.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < COUNT; i++) {
@@ -163,8 +302,12 @@ const { image = "/hero/throw.jpg" } = Astro.props;
     animate();
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(frameId);
-      else animate();
+      if (document.hidden) {
+        cancelAnimationFrame(frameId);
+      } else {
+        clock.getDelta(); // discard the hidden-tab gap so the carousel doesn't jump
+        animate();
+      }
     });
   }
 </script>
