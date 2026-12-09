@@ -6,6 +6,9 @@ dist/
 # dependencies
 node_modules/
 
+# local wrangler/Cloudflare Workers dev cache
+.wrangler/
+
 # logs
 npm-debug.log*
 yarn-debug.log*

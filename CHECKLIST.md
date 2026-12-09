@@ -26,7 +26,7 @@ Status as of 2026-10-01.
 - [x] GitHub repo renamed → `AyanDebnath88/Yarnkatha` (local `git remote` updated to match)
 - [ ] Cloudflare Pages — connect the GitHub repo, build cmd `npm run build`, output `dist`, then point yarnkatha.com's DNS at it (Cloudflare gives you the records once the project's created)
 - [ ] Cloudflare Email Routing (free) — set up `hello@yarnkatha.com` forwarding to your real inbox, needed since `consts.ts` now points there
-- [ ] Razorpay — signup + KYC, paste API key into `.env` (unblocks `scripts/create-payment-link.mjs`, Buy Now button, item 12/13 on AUDIT.md)
+- [ ] Razorpay — signup + KYC, paste API key into `.env` **and** into Cloudflare Pages' dashboard env vars once deployed (code-side is done 2026-12-09: Buy Now opens a real Razorpay Checkout.js modal via `src/pages/api/create-order.ts`/`verify-payment.ts`, falls back to the WhatsApp order link until keys exist — just needs your Test Mode keys to try end-to-end, see `.env.example`)
 - [ ] Shiprocket — signup (Lite plan), add pickup address, name into `.env` (unblocks `scripts/shiprocket.mjs`)
 - [ ] Google Sheet — create w/ Orders + Listings tabs, paste `apps-script/OrderTracker.gs`, deploy as Web App, URL into `.env` (unblocks `scripts/log-to-sheet.mjs`)
 - [ ] GA4 property + Meta Business/Pixel — create, hand me the IDs
@@ -38,6 +38,6 @@ Status as of 2026-10-01.
 - [ ] UGC shots — you take them, then we bake into Flow per your earlier note
 
 ## Blocked-by-you → unblocks-me chain
-Razorpay key → Buy Now live → real checkout testable (AUDIT items 12/13)
+Razorpay key (.env + Cloudflare Pages env vars) → Buy Now fully live → real checkout testable (AUDIT items 12/13)
 Shiprocket creds → fulfillment flow testable (AUDIT item 21)
 GA4/Pixel IDs → tracking installed → AUDIT items 14/15 unblock

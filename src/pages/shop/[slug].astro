@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const { title, sku, price, tier, status, leadTime, materials, images, heroImage, sizeGuide, careInstructions, paymentLinkUrl, whatsappMessage, description } =
+const { title, sku, price, tier, status, leadTime, materials, images, heroImage, sizeGuide, careInstructions, whatsappMessage, description } =
   product.data;
 const descriptionParagraphs = description.trim().split(/\n\s*\n/);
 
@@ -56,19 +56,24 @@ const productSchema = {
       {leadTime && <p class="text-ink-70 text-sm mb-8">{leadTime}</p>}
 
       {status === "available" ? (
-        <div class="flex flex-col sm:flex-row gap-3 mb-10">
-          {paymentLinkUrl ? (
-            <a href={paymentLinkUrl} class="btn flex-1 justify-center text-ink hover:bg-ink hover:text-oat transition-colors">
+        <div class="mb-10">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              id="buy-now-btn"
+              data-sku={sku}
+              data-title={title}
+              data-price={price}
+              class="btn flex-1 justify-center text-ink hover:bg-ink hover:text-oat transition-colors cursor-pointer"
+            >
               Buy Now
+            </button>
+            <a href={waLink} class="btn flex-1 justify-center text-clay hover:bg-clay hover:text-oat transition-colors">
+              Order on WhatsApp
             </a>
-          ) : (
-            <span class="btn flex-1 justify-center text-ink-70 border-line">
-              Payment link coming soon
-            </span>
-          )}
-          <a href={waLink} class="btn flex-1 justify-center text-clay hover:bg-clay hover:text-oat transition-colors">
-            Order on WhatsApp
-          </a>
+          </div>
+          <p id="buy-now-fallback" class="hidden text-sm text-ink-70 mt-3">
+            Online payment isn't live yet — tap "Order on WhatsApp" above and we'll confirm your order manually.
+          </p>
         </div>
       ) : (
         <p class="btn inline-flex mb-10 text-ink-70 border-line">This piece has been sold</p>
@@ -88,3 +93,99 @@ const productSchema = {
     </div>
   </div>
 </Layout>
+
+<script>
+  declare global {
+    interface Window {
+      Razorpay: new (options: Record<string, unknown>) => { open: () => void };
+    }
+  }
+
+  function loadRazorpayScript(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      if (window.Razorpay) return resolve();
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Failed to load Razorpay checkout script"));
+      document.head.appendChild(script);
+    });
+  }
+
+  const btn = document.getElementById("buy-now-btn") as HTMLButtonElement | null;
+  const fallbackMsg = document.getElementById("buy-now-fallback");
+
+  btn?.addEventListener("click", async () => {
+    const sku = btn.dataset.sku ?? "";
+    const title = btn.dataset.title ?? "";
+    const price = Number(btn.dataset.price);
+    const originalText = btn.textContent;
+
+    btn.disabled = true;
+    btn.textContent = "Loading…";
+
+    try {
+      const res = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sku, title, amount: price }),
+      });
+      const data = await res.json();
+
+      if (!data.configured) {
+        fallbackMsg?.classList.remove("hidden");
+        btn.textContent = "Payments coming soon";
+        return;
+      }
+      if (data.error) {
+        throw new Error(data.error);
+      }
+
+      await loadRazorpayScript();
+
+      const rzp = new window.Razorpay({
+        key: data.keyId,
+        order_id: data.orderId,
+        amount: data.amount,
+        currency: data.currency,
+        name: "Yarnkatha",
+        description: title,
+        theme: { color: "#8b4a2b" },
+        modal: {
+          ondismiss: () => {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          },
+        },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          const verifyRes = await fetch("/api/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...response, sku, title, price }),
+          });
+          const verifyData = await verifyRes.json();
+          if (verifyData.verified) {
+            window.location.href = `/order-confirmed?orderId=${encodeURIComponent(response.razorpay_order_id)}`;
+          } else {
+            alert(
+              "Payment went through, but we couldn't auto-confirm it. Please message us on WhatsApp with payment ID: " +
+                response.razorpay_payment_id
+            );
+          }
+        },
+      });
+      rzp.open();
+      btn.disabled = false;
+      btn.textContent = originalText;
+    } catch (err) {
+      console.error(err);
+      fallbackMsg?.classList.remove("hidden");
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  });
+</script>

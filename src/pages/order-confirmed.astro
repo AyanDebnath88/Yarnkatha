@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Order Confirmed">
+  <div class="max-w-2xl mx-auto px-5 sm:px-6 py-16 sm:py-24 text-center">
+    <p class="eyebrow text-clay mb-4">Thank you</p>
+    <h1 class="h-serif text-4xl sm:text-5xl text-ink mb-5">Your order is confirmed.</h1>
+    <p class="text-ink-70 mb-2">
+      Order reference: <span id="order-id" class="text-ink font-medium"></span>
+    </p>
+    <p class="text-ink-70 mb-10">
+      We'll be in touch over WhatsApp or email with shipping details and your lead time.
+      Since every piece is handmade, please check your order's lead time on its product page.
+    </p>
+    <a href="/shop" class="btn text-ink border-ink hover:bg-ink hover:text-oat transition-colors">
+      Back to the Shop
+    </a>
+  </div>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get("orderId");
+  const el = document.getElementById("order-id");
+  if (el) el.textContent = orderId ?? "—";
+</script>
