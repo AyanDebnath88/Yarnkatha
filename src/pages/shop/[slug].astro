@@ -41,18 +41,18 @@ const productSchema = {
 <Layout title={product.data.seoTitle ?? title} description={product.data.seoDescription} activePage="shop" image={heroImage}>
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} slot="head" />
   <div class="max-w-[1280px] mx-auto px-5 sm:px-20 py-12 sm:py-20 grid sm:grid-cols-2 gap-8 sm:gap-16">
-    <div class="grid grid-cols-1 gap-3">
+    <div class="grid grid-cols-1 gap-3" data-reveal>
       {gallery.map((src) => (
         <img src={src} alt={title} class="w-full aspect-[4/5] object-cover rounded-[2px] img-edge" />
       ))}
     </div>
 
-    <div>
+    <div data-reveal>
       <p class="eyebrow text-clay mb-4">
         {sku} &mdash; {tier === "signature" ? "Signature" : "Quick-Ship"} &middot; one of one
       </p>
-      <h1 class="h-serif text-3xl sm:text-4xl text-ink mb-3">{title}</h1>
-      <p class="text-2xl text-ink mb-1">₹{price.toLocaleString("en-IN")}</p>
+      <h1 class="h-serif text-4xl sm:text-5xl text-ink mb-3">{title}</h1>
+      <p class="text-3xl text-ink mb-1">₹{price.toLocaleString("en-IN")}</p>
       {leadTime && <p class="text-ink-70 text-sm mb-8">{leadTime}</p>}
 
       {status === "available" ? (

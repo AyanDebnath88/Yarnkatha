@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import MakerStory from "../components/MakerStory.astro";
+import CraftProcess from "../components/CraftProcess.astro";
+import BrandStatement from "../components/BrandStatement.astro";
 import ProductGrid from "../components/ProductGrid.astro";
 import CraftStrip from "../components/CraftStrip.astro";
 import { getCollection } from "astro:content";
@@ -15,6 +17,8 @@ const available = allProducts.filter((p) => p.data.status === "available").slice
 <Layout activePage="home">
   <Hero />
   <MakerStory image="/story/maker.jpg" />
+  <CraftProcess />
+  <BrandStatement />
   <ProductGrid
     eyebrow="Currently Available"
     heading="This Season's Small Batch"

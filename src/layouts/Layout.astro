@@ -53,5 +53,30 @@ const ogImage = new URL(image ?? "/favicon.svg", SITE.domain);
       <slot />
     </main>
     <Footer />
+
+    <script>
+      const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (els.length && !reduceMotion) {
+        els.forEach((el, i) => {
+          el.classList.add("will-reveal");
+          el.style.transitionDelay = `${(i % 6) * 70}ms`;
+        });
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-visible");
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

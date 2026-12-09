@@ -45,7 +45,7 @@ const gap = cardSize === "lg" ? "gap-10" : "gap-8";
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 sm:mb-14">
       <div>
         <p class="eyebrow text-clay mb-3">{eyebrow}</p>
-        <h2 class="h-serif text-3xl sm:text-4xl">{heading}</h2>
+        <h2 class="h-serif text-4xl sm:text-5xl">{heading}</h2>
       </div>
       {subcopy && <p class="text-ink-70 text-sm max-w-sm sm:text-right">{subcopy}</p>}
     </div>
@@ -55,14 +55,17 @@ const gap = cardSize === "lg" ? "gap-10" : "gap-8";
         {products.map((product) => {
           const { title, price, tier, status, leadTime, cardBlurb, heroImage } = product.data;
           return (
-            <a href={`/shop/${product.id}`} class="group block">
-              <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-oat-2 relative">
+            <a href={`/shop/${product.id}`} class="group block" data-reveal>
+              <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-oat-2 relative shadow-[0_0_0_rgba(0,0,0,0)] group-hover:shadow-[0_18px_40px_-16px_rgba(42,36,32,0.35)] transition-shadow duration-300 ease-out">
                 <img
                   src={heroImage}
                   alt={title}
                   class="w-full h-full object-cover img-edge group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
+                {tier === "signature" && status === "available" && (
+                  <span class="badge absolute top-3 left-3">One of One</span>
+                )}
                 {status === "sold" && (
                   <span class="absolute inset-0 bg-ink/50 flex items-center justify-center text-oat wordmark text-lg">
                     Sold
