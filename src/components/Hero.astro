@@ -39,15 +39,19 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
   </div>
 
   <div class="relative z-10 px-5 sm:px-20 pb-10 sm:pb-16 max-w-2xl">
-    <p class="eyebrow text-oat/85 mb-4">Made by one pair of hands</p>
-    <h1 class="wordmark text-oat text-[44px] sm:text-[64px] leading-[1.05] mb-5">
+    <p class="hero-enter eyebrow text-oat/85 mb-4" style="animation-delay: 80ms">Made by one pair of hands</p>
+    <h1 class="hero-enter wordmark text-oat text-[44px] sm:text-[64px] leading-[1.05] mb-5" style="animation-delay: 170ms">
       Made to be lived with.
     </h1>
-    <p class="text-oat/85 text-sm sm:text-base max-w-md mb-8">
+    <p class="hero-enter text-oat/85 text-sm sm:text-base max-w-md mb-8" style="animation-delay: 260ms">
       Every piece here is hand-crocheted, one at a time, in small batches —
       no factories, no rush. When it's ready, it's listed.
     </p>
-    <a href="/shop" class="btn text-oat border-oat hover:bg-oat hover:text-ink transition-colors">
+    <a
+      href="/shop"
+      class="hero-enter btn text-oat border-oat hover:bg-oat hover:text-ink transition-colors"
+      style="animation-delay: 350ms"
+    >
       Shop the Collection
     </a>
   </div>
@@ -169,6 +173,8 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
     let nextIndex = frames.length > 1 ? 1 : 0;
     let nextTexReady = frames.length > 1;
     let viewAspect = 1;
+    let baseScaleX = 1;
+    let baseScaleY = 1;
 
     function applyCover() {
       setCoverUv(planeMaterial.uniforms.repeatA.value, planeMaterial.uniforms.offsetA.value, texA.image, viewAspect);
@@ -179,7 +185,7 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
     }
 
     // --- Floating fiber motes ---
-    const COUNT = 60;
+    const COUNT = 90;
     const basePositions = new Float32Array(COUNT * 3);
     const phases = new Float32Array(COUNT);
     const speeds = new Float32Array(COUNT);
@@ -194,11 +200,11 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
     geometry.setAttribute("position", new THREE.BufferAttribute(basePositions.slice(), 3));
 
     const moteMaterial = new THREE.PointsMaterial({
-      size: 0.5,
+      size: 0.6,
       map: makeMoteTexture(),
       color: 0xf2ede6,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.75,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -223,7 +229,9 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
       const vFov = (camera.fov * Math.PI) / 180;
       const distance = camera.position.z - plane.position.z;
       const frustumHeight = 2 * distance * Math.tan(vFov / 2);
-      plane.scale.set(frustumHeight * viewAspect, frustumHeight, 1);
+      baseScaleX = frustumHeight * viewAspect;
+      baseScaleY = frustumHeight;
+      plane.scale.set(baseScaleX, baseScaleY, 1);
 
       setCoverUv(planeMaterial.uniforms.repeatA.value, planeMaterial.uniforms.offsetA.value, texA.image, viewAspect);
       if (nextTexReady) {
@@ -282,6 +290,11 @@ const frames = images && images.length > 0 ? images : [image ?? "/hero/throw.jpg
       const t = clock.getElapsedTime();
 
       updateCarousel(dt * 1000);
+
+      // Slow continuous Ken-Burns drift on the backdrop — barely perceptible,
+      // just enough that the hero never looks like a static photo.
+      const kb = 1 + 0.03 * (0.5 + 0.5 * Math.sin(t * 0.08));
+      plane.scale.set(baseScaleX * kb, baseScaleY * kb, 1);
 
       const pos = geometry.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < COUNT; i++) {

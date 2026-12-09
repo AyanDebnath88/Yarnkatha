@@ -10,8 +10,8 @@
   --ink: #2a2420; /* text / dark sections */
   --ink-70: rgba(42, 36, 32, 0.72);
   --ink-45: rgba(42, 36, 32, 0.45);
-  --clay: #8b4a2b; /* accent on light bg */
-  --clay-soft: #c98a5e; /* accent on dark bg */
+  --clay: #9c3511; /* accent on light bg — saturated rust, WCAG AA 4.8:1+ on oat/stone */
+  --clay-soft: #e0884a; /* accent on dark bg — vivid warm orange, WCAG AA 5.7:1 on ink */
   --line: #ddd2c2; /* hairline borders */
 }
 
@@ -22,8 +22,8 @@
   --color-ink: #2a2420;
   --color-ink-70: rgba(42, 36, 32, 0.72);
   --color-ink-45: rgba(42, 36, 32, 0.45);
-  --color-clay: #8b4a2b;
-  --color-clay-soft: #c98a5e;
+  --color-clay: #9c3511;
+  --color-clay-soft: #e0884a;
   --color-line: #ddd2c2;
   --font-serif: "Marcellus", serif;
   --font-wordmark: "Instrument Serif", serif;
@@ -82,10 +82,44 @@
   }
 
   .navlink {
+    position: relative;
+    display: inline-block;
     font-family: "Poppins", sans-serif;
     font-size: 14px;
     color: var(--ink);
     padding-block: 4px;
+    transition: color 200ms ease-out;
+  }
+
+  .navlink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--clay);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease-out;
+  }
+
+  .navlink:hover {
+    color: var(--clay);
+  }
+
+  .navlink:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Active page: color alone isn't a reliable signal, so the underline
+     stays on permanently rather than only appearing on hover. */
+  .navlink-active {
+    color: var(--clay);
+  }
+
+  .navlink-active::after {
+    transform: scaleX(1);
   }
 
   .img-edge {
@@ -177,6 +211,21 @@
   [data-reveal].will-reveal.reveal-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter {
+    animation: hero-enter 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
 

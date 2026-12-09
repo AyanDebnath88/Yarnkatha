@@ -53,16 +53,26 @@ const gap = cardSize === "lg" ? "gap-10" : "gap-8";
     {products.length > 0 ? (
       <div class:list={["grid grid-cols-2", gridCols, gap]}>
         {products.map((product) => {
-          const { title, price, tier, status, leadTime, cardBlurb, heroImage } = product.data;
+          const { title, price, tier, status, leadTime, cardBlurb, heroImage, images } = product.data;
+          const hoverImage = images?.find((src) => src !== heroImage);
           return (
             <a href={`/shop/${product.id}`} class="group block" data-reveal>
               <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-oat-2 relative shadow-[0_0_0_rgba(0,0,0,0)] group-hover:shadow-[0_18px_40px_-16px_rgba(42,36,32,0.35)] transition-shadow duration-300 ease-out">
                 <img
                   src={heroImage}
                   alt={title}
-                  class="w-full h-full object-cover img-edge group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+                  class="w-full h-full object-cover img-edge absolute inset-0 group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
+                {hoverImage && (
+                  <img
+                    src={hoverImage}
+                    alt=""
+                    aria-hidden="true"
+                    class="w-full h-full object-cover img-edge absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-[opacity,transform] duration-300 ease-out"
+                    loading="lazy"
+                  />
+                )}
                 {tier === "signature" && status === "available" && (
                   <span class="badge absolute top-3 left-3">One of One</span>
                 )}

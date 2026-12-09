@@ -16,7 +16,7 @@ const { activePage } = Astro.props;
     <span class="wordmark text-[22px]">{SITE.name}</span>
   </a>
   <div class="hidden sm:flex items-center gap-8">
-    <a href="/shop" class:list={["navlink", activePage === "shop" && "text-clay"]}>Shop</a>
+    <a href="/shop" class:list={["navlink", activePage === "shop" && "navlink-active"]}>Shop</a>
     <a href="/about" class="navlink">Our Story</a>
     <a href="/faq#care" class="navlink">Care Guide</a>
     <a href="/faq#grievance" class="navlink">Contact</a>
