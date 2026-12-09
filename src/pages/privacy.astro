@@ -1,0 +1,108 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CONTACT, SITE } from "../consts";
+---
+
+<!--
+  DPDP Act, 2023 uses the term "Grievance Officer" for the contact a data
+  principal reaches for rights requests. For a solo-maker business this is
+  the same person/inbox as the e-commerce grievance contact in faq.astro —
+  merged here rather than inventing a separate "Data Protection Officer".
+-->
+<Layout title="Privacy Policy" description={`How ${SITE.name} collects, uses, and protects your personal data.`}>
+  <div class="max-w-2xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+    <p class="eyebrow text-clay mb-4">Legal</p>
+    <h1 class="h-serif text-4xl sm:text-5xl text-ink mb-4">Privacy Policy</h1>
+    <p class="text-ink-70 text-sm mb-10">Last updated: 9 December 2026</p>
+
+    <div class="space-y-10 text-ink-70">
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Who this applies to</h2>
+        <p>
+          This policy covers personal data collected through {SITE.domain.replace("https://", "")} and
+          through direct messages on WhatsApp or email when you place an order. {SITE.name} is a
+          solo-maker handmade-crochet business, not a company with a dedicated privacy team — this
+          policy explains, plainly, what we collect and why.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">What we collect</h2>
+        <p class="mb-2">When you place an order or message us, we (or our payment/shipping partners on our behalf) collect:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Name, delivery address, phone number, and email address</li>
+          <li>Order details — item(s), price, and any notes you send us</li>
+          <li>Payment information, handled entirely by our payment processor (see below) — we never see or store your card, UPI, or bank details ourselves</li>
+        </ul>
+        <p class="mt-2">
+          We don't use cookies, trackers, or analytics scripts on this site at the moment.
+          If that changes (for example, if we add Google Analytics or a Meta Pixel in future),
+          this page will be updated before they go live, not after.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Why we collect it</h2>
+        <p>We use your data only to take, make, ship, and support your order — that is the entire purpose: to fulfil the contract you've entered into by ordering. We don't collect data for advertising or sell it to anyone.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Who we share it with</h2>
+        <p class="mb-2">{SITE.name} has no backend database of its own — the website itself stores nothing. Your order data is shared only with the three services that actually do the work of fulfilling your order:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><span class="text-ink">Razorpay</span> — processes your payment. We receive confirmation that you paid, never your card/UPI/bank details.</li>
+          <li><span class="text-ink">Shiprocket</span> — receives your name, address, and phone number to ship your order.</li>
+          <li><span class="text-ink">Google Sheets</span> (our own private order log) — stores your order details so we can track and fulfil it. This sheet is private to us and is not shared further.</li>
+        </ul>
+        <p class="mt-2">We do not sell, rent, or otherwise share your personal data with any other third party, including for marketing purposes.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">How long we keep it</h2>
+        <p>We keep order records for as long as needed to handle warranty, replacement, or dispute questions, and as required for tax/accounting purposes under Indian law. You can ask us to delete data that isn't legally required to be kept (see "Your rights" below).</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Your consent</h2>
+        <p>By placing an order or messaging us with your details, you consent to us collecting and sharing your data as described above, solely to fulfil that order. You can withdraw consent for anything not already required to complete an order already placed — contact us (below) to do so.</p>
+      </section>
+
+      <section id="rights">
+        <h2 class="h-serif text-xl text-ink mb-3">Your rights (Digital Personal Data Protection Act, 2023)</h2>
+        <p class="mb-2">As a data principal under the DPDP Act, 2023, you have the right to:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><span class="text-ink">Access</span> — ask what personal data we hold about you</li>
+          <li><span class="text-ink">Correction</span> — ask us to fix inaccurate or incomplete data</li>
+          <li><span class="text-ink">Erasure</span> — ask us to delete data we're not legally required to keep</li>
+          <li><span class="text-ink">Withdraw consent</span> — at any time, for future processing</li>
+          <li><span class="text-ink">Nominate</span> — name someone to exercise these rights on your behalf in the event of death or incapacity</li>
+          <li><span class="text-ink">Grievance redressal</span> — raise a complaint if you believe your data has been mishandled</li>
+        </ul>
+        <p class="mt-2">To exercise any of these, contact our Grievance Officer below. We'll respond within a reasonable time.</p>
+      </section>
+
+      <section id="grievance-officer">
+        <h2 class="h-serif text-xl text-ink mb-3">Grievance Officer</h2>
+        <p class="mb-2">For privacy requests or complaints under the DPDP Act, 2023:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><span class="text-ink">Contact:</span> {CONTACT.grievanceContact}</li>
+          <li><span class="text-ink">Email:</span> <a href={`mailto:${CONTACT.email}`} class="underline hover:text-clay">{CONTACT.email}</a></li>
+        </ul>
+        <p class="mt-2 text-sm">
+          (For e-commerce seller/grievance disclosures required under the Consumer Protection (E-Commerce) Rules, 2020 — legal name, business address — see our <a href="/faq#grievance" class="underline hover:text-clay">FAQ &amp; Policies page</a>.)
+        </p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Changes to this policy</h2>
+        <p>If this policy changes — for example, if we add analytics or a new processor — we'll update this page and change the "Last updated" date above.</p>
+      </section>
+
+      <p class="text-xs text-ink-45 pt-6 border-t border-line">
+        This policy was drafted to reflect how {SITE.name} actually operates today. It is a
+        working draft prepared for the business owner's review and is not a substitute for
+        advice from a qualified Indian lawyer before the site goes live.
+      </p>
+    </div>
+  </div>
+</Layout>

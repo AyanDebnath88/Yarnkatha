@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CONTACT, SITE } from "../consts";
+---
+
+<Layout title="Terms of Use" description={`Terms of use for ${SITE.name}.`}>
+  <div class="max-w-2xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+    <p class="eyebrow text-clay mb-4">Legal</p>
+    <h1 class="h-serif text-4xl sm:text-5xl text-ink mb-4">Terms of Use</h1>
+    <p class="text-ink-70 text-sm mb-10">Last updated: 9 December 2026</p>
+
+    <div class="space-y-10 text-ink-70">
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Acceptance of terms</h2>
+        <p>By browsing {SITE.domain.replace("https://", "")} or placing an order, you agree to these terms. If you don't agree, please don't use the site or place an order.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Handmade, one-of-one products</h2>
+        <p>Every piece is hand-crocheted to order or in small batches by one maker. Because of this, small variations in color, size, and finish between the photos and the piece you receive are normal and expected — they're part of what handmade means, not a defect. We photograph each piece honestly and describe it as accurately as we can.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Prices and orders</h2>
+        <p>All prices are listed in Indian Rupees (₹) and include no hidden fees beyond shipping, which is shown separately at checkout. Placing an order through our payment link is an offer to buy, which we accept once payment is confirmed. We reserve the right to decline or cancel an order (for example, if a one-of-one piece sells out before payment clears) and will refund you in full if that happens.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Shipping, cancellations &amp; returns</h2>
+        <p>See our <a href="/faq#returns" class="underline hover:text-clay">FAQ &amp; Policies page</a> for shipping timelines, cancellation windows, and our returns/refund policy in full.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Intellectual property</h2>
+        <p>All photos, product designs, and site content are the property of {SITE.name} unless otherwise noted. You're welcome to share links to our products; please don't reuse our photos or copy our original designs for resale without asking us first.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Limitation of liability</h2>
+        <p>We take care in how we make and pack every piece, but to the extent permitted by Indian law, {SITE.name} isn't liable for indirect or incidental loss arising from use of this site or a product, beyond the price you paid for it.</p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Governing law &amp; jurisdiction</h2>
+        <p>
+          These terms are governed by the laws of India. Any dispute will be subject to the exclusive jurisdiction of the courts in <span class="text-ink">[TODO: your city/state — see CONTACT.address in consts.ts]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="h-serif text-xl text-ink mb-3">Contact</h2>
+        <p>Questions about these terms? Reach us at <a href={`mailto:${CONTACT.email}`} class="underline hover:text-clay">{CONTACT.email}</a>.</p>
+      </section>
+
+      <p class="text-xs text-ink-45 pt-6 border-t border-line">
+        These terms were drafted to reflect how {SITE.name} actually operates today. They are a
+        working draft prepared for the business owner's review and are not a substitute for
+        advice from a qualified Indian lawyer before the site goes live.
+      </p>
+    </div>
+  </div>
+</Layout>
