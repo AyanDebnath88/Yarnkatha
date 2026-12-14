@@ -10,10 +10,11 @@ import datetime
 import os
 import tempfile
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.drawing.image import Image as XLImage
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
 from PIL import Image as PILImage
 
 from catalog_common import (
@@ -25,19 +26,35 @@ from catalog_common import (
     load_products,
 )
 
+SITE_URL = "https://yarnkatha.com"
 THUMB_SIZE = 72  # px, square
 
-COLUMNS = ["photo", "id"] + EDITABLE_FIELDS + READONLY_FIELDS
-STRUCTURAL_COLUMNS = {"id", "category", "publishedAt"}  # not synced back by sync_catalog.py
+# CRM-only columns: never touched by sync_catalog.py (not in EDITABLE_FIELDS),
+# so they live only in the spreadsheet. imageUrl is recomputed fresh every
+# run; mfgPrice is a manual cost input preserved across reruns (read back
+# from the previous workbook before it's overwritten, since products.yaml
+# has nowhere to hold it); margin/marginPct are formulas derived from it.
+CRM_ONLY_COLUMNS = ["imageUrl", "mfgPrice", "margin", "marginPct"]
+
+COLUMNS = ["photo", "id", "imageUrl"] + EDITABLE_FIELDS[:5] + ["mfgPrice", "margin", "marginPct"] + EDITABLE_FIELDS[5:] + READONLY_FIELDS
+STRUCTURAL_COLUMNS = {"id", "imageUrl", "margin", "marginPct", "category", "publishedAt"}  # not synced back by sync_catalog.py
 PHOTO_COLUMN = "photo"
+DROPDOWN_COLUMNS = {
+    "tier": ["signature", "quick-ship"],
+    "status": ["available", "sold"],
+}
 COLUMN_WIDTHS = {
     "photo": 11,
     "id": 26,
+    "imageUrl": 30,
     "sku": 14,
     "title": 30,
     "tier": 12,
     "status": 10,
     "price": 9,
+    "mfgPrice": 10,
+    "margin": 10,
+    "marginPct": 11,
     "leadTime": 16,
     "materials": 28,
     "cardBlurb": 30,
@@ -81,8 +98,32 @@ def make_thumbnail(hero_image: str, tmp_dir: str):
     return out_path
 
 
+def load_previous_mfg_prices():
+    """Reads the mfgPrice column (id -> value) from the existing workbook
+    before it's overwritten, so hand-entered cost prices survive a re-export.
+    Returns {} if there's no previous file or no mfgPrice column yet."""
+    if not os.path.isfile(CATALOG_XLSX):
+        return {}
+    try:
+        wb = load_workbook(CATALOG_XLSX, data_only=True)
+        ws = wb.active
+        header = [cell.value for cell in ws[1]]
+        if "id" not in header or "mfgPrice" not in header:
+            return {}
+        id_idx, mfg_idx = header.index("id"), header.index("mfgPrice")
+        prices = {}
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            pid, mfg = row[id_idx], row[mfg_idx]
+            if pid and isinstance(mfg, (int, float)):
+                prices[pid] = mfg
+        return prices
+    except Exception:
+        return {}
+
+
 def main():
     products = load_products()
+    prev_mfg_prices = load_previous_mfg_prices()
     photo_col_index = COLUMNS.index("photo") + 1
     last_col_letter = get_column_letter(len(COLUMNS))
 
@@ -109,6 +150,12 @@ def main():
             for col in COLUMNS:
                 if col == "photo":
                     row.append("")  # image is anchored as an overlay, not a cell value
+                elif col == "imageUrl":
+                    row.append(SITE_URL + p.get("heroImage", ""))
+                elif col == "mfgPrice":
+                    row.append(prev_mfg_prices.get(p["id"], ""))
+                elif col in ("margin", "marginPct"):
+                    row.append("")  # filled in as a formula below, once the row exists
                 elif col == "category":
                     row.append(category_from_hero_image(p.get("heroImage", "")))
                 elif col == "publishedAt":
@@ -144,6 +191,26 @@ def main():
             price_cell = ws.cell(row=row_idx, column=COLUMNS.index("price") + 1)
             price_cell.number_format = '"₹"#,##0'
 
+            # mfgPrice is the one manual input in this block (blue, per the
+            # financial-model convention) — margin/marginPct are formulas
+            # derived from it and price, so they recalc if either changes.
+            price_letter = get_column_letter(COLUMNS.index("price") + 1)
+            mfg_letter = get_column_letter(COLUMNS.index("mfgPrice") + 1)
+            mfg_cell = ws.cell(row=row_idx, column=COLUMNS.index("mfgPrice") + 1)
+            mfg_cell.font = Font(name=FONT_NAME, size=10, color="0000FF")
+            mfg_cell.number_format = '"₹"#,##0'
+
+            margin_cell = ws.cell(row=row_idx, column=COLUMNS.index("margin") + 1)
+            margin_cell.value = f'=IF({mfg_letter}{row_idx}="","",{price_letter}{row_idx}-{mfg_letter}{row_idx})'
+            margin_cell.number_format = '"₹"#,##0;("₹"#,##0)'
+
+            margin_pct_cell = ws.cell(row=row_idx, column=COLUMNS.index("marginPct") + 1)
+            margin_pct_cell.value = (
+                f'=IF(OR({mfg_letter}{row_idx}="",{price_letter}{row_idx}=0),"",'
+                f'({price_letter}{row_idx}-{mfg_letter}{row_idx})/{price_letter}{row_idx})'
+            )
+            margin_pct_cell.number_format = "0.0%"
+
             published_cell = ws.cell(row=row_idx, column=COLUMNS.index("publishedAt") + 1)
             if isinstance(published_cell.value, datetime.date):
                 published_cell.number_format = "yyyy-mm-dd"
@@ -158,6 +225,21 @@ def main():
 
         last_row = len(products) + 1
         ws.auto_filter.ref = f"A1:{last_col_letter}{last_row}"
+
+        # Dropdowns for the enum fields, with headroom for rows added by
+        # hand before the next export (new products still need the photo
+        # pipeline first, but this keeps tier/status valid in the meantime).
+        validation_last_row = last_row + 20
+        for col, choices in DROPDOWN_COLUMNS.items():
+            col_letter = get_column_letter(COLUMNS.index(col) + 1)
+            dv = DataValidation(
+                type="list",
+                formula1='"' + ",".join(choices) + '"',
+                allow_blank=True,
+                showDropDown=False,  # openpyxl quirk: False is what actually shows the arrow
+            )
+            ws.add_data_validation(dv)
+            dv.add(f"{col_letter}2:{col_letter}{validation_last_row}")
 
         os.makedirs(os.path.dirname(CATALOG_XLSX), exist_ok=True)
         wb.save(CATALOG_XLSX)

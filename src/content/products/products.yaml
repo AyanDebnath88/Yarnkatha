@@ -387,3 +387,25 @@
   seoDescription: "Green hand-crocheted baby skirt with yellow sunflower appliques and a drawstring waist — handmade in India."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-12-05
+
+- id: sunflower-applique
+  title: "Crochet Sunflower Applique"
+  sku: "QS-2026-016"
+  tier: "quick-ship"
+  price: 90
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/accessory/sunflower-applique/hero.jpg"
+  images:
+    - "/products/accessory/sunflower-applique/hero.jpg"
+    - "/products/accessory/sunflower-applique/2.jpg"
+  description: |
+    A single hand-crocheted sunflower applique in golden yellow with a
+    brown centre. Use as a brooch, hair clip, or sew-on applique. Details
+    TBC — check with us on WhatsApp for exact finishing.
+  cardBlurb: "Single yellow sunflower applique, brown centre."
+  seoTitle: "Handmade Crochet Sunflower Applique | Yarnkatha"
+  seoDescription: "Hand-crocheted sunflower applique in yellow and brown — a small, versatile piece for brooches, hair clips, or craft projects, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-14
