@@ -11,6 +11,7 @@
   sku: "SIG-2026-001"
   tier: "signature"
   price: 2200
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/scarf/floral-granny-scarf/hero.jpg"
@@ -33,6 +34,7 @@
   sku: "QS-2026-009"
   tier: "quick-ship"
   price: 180
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/accessory/flower-appliques/hero.jpg"
@@ -55,6 +57,7 @@
   sku: "QS-2026-008"
   tier: "quick-ship"
   price: 1650
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Metallic gold crochet thread, satin lining, gold beads"
   heroImage: "/products/potli/gold-bead-potli/hero.jpg"
@@ -76,6 +79,7 @@
   sku: "QS-2026-007"
   tier: "quick-ship"
   price: 1700
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Metallic gold crochet thread, satin lining, pearl beads"
   heroImage: "/products/potli/gold-pearl-potli/hero.jpg"
@@ -97,6 +101,7 @@
   sku: "QS-2026-004"
   tier: "quick-ship"
   price: 1500
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Cotton crochet thread, pearl beads"
   heroImage: "/products/potli/ivory-pearl-potli/hero.jpg"
@@ -120,6 +125,7 @@
   sku: "QS-2026-006"
   tier: "quick-ship"
   price: 1350
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic crochet thread"
   heroImage: "/products/bag/maroon-tapestry-bucket-bag/hero.jpg"
@@ -141,6 +147,7 @@
   sku: "SIG-2026-002"
   tier: "signature"
   price: 1800
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/shawl/midnight-shawl/hero.jpg"
@@ -163,6 +170,7 @@
   sku: "QS-2026-002"
   tier: "quick-ship"
   price: 320
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Cotton yarn"
   heroImage: "/products/doily/mustard-star-doily/hero.jpg"
@@ -185,6 +193,7 @@
   sku: "QS-2026-005"
   tier: "quick-ship"
   price: 1100
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic crochet thread, wooden beads"
   heroImage: "/products/bag/rainbow-bead-bucket-bag/hero.jpg"
@@ -206,6 +215,7 @@
   sku: "QS-2026-003"
   tier: "quick-ship"
   price: 1450
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Metallic crochet thread, metal beads"
   heroImage: "/products/potli/silver-beaded-potli/hero.jpg"
@@ -229,6 +239,7 @@
   sku: "QS-2026-001"
   tier: "quick-ship"
   price: 350
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Cotton yarn"
   heroImage: "/products/doily/sunflower-star-doily/hero.jpg"
@@ -251,6 +262,7 @@
   sku: "QS-2026-010"
   tier: "quick-ship"
   price: 900
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/cream-maroon-baby-dress/hero.jpg"
@@ -272,6 +284,7 @@
   sku: "QS-2026-011"
   tier: "quick-ship"
   price: 950
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/pink-green-baby-dress/hero.jpg"
@@ -293,6 +306,7 @@
   sku: "QS-2026-012"
   tier: "quick-ship"
   price: 450
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/striped-baby-romper/hero.jpg"
@@ -313,6 +327,7 @@
   sku: "QS-2026-013"
   tier: "quick-ship"
   price: 220
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/red-rose-appliques-set/hero.jpg"
@@ -334,6 +349,7 @@
   sku: "QS-2026-014"
   tier: "quick-ship"
   price: 1100
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/cream-floral-baby-top/hero.jpg"
@@ -355,6 +371,7 @@
   sku: "QS-2026-015"
   tier: "quick-ship"
   price: 1200
+  status: "available"
   leadTime: "Ships in 3-5 days"
   materials: "Acrylic yarn"
   heroImage: "/products/baby/sunflower-baby-skirt/hero.jpg"
