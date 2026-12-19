@@ -409,3 +409,179 @@
   seoDescription: "Hand-crocheted sunflower applique in yellow and brown — a small, versatile piece for brooches, hair clips, or craft projects, made in India."
   careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
   publishedAt: 2026-12-14
+
+- id: maroon-rose-table-runner
+  title: "Maroon & White Rose Granny-Square Runner"
+  sku: "QS-2026-017"
+  tier: "quick-ship"
+  price: 650
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Cotton yarn"
+  heroImage: "/products/table/maroon-rose-table-runner/hero.jpg"
+  images:
+    - "/products/table/maroon-rose-table-runner/hero.jpg"
+    - "/products/table/maroon-rose-table-runner/2.jpg"
+  description: |
+    A four-panel granny-square table runner in maroon and white, each white
+    square finished with a tiny crochet rose. Diamond-set panels with a
+    scalloped maroon edge. One piece, already made — what you see is what
+    ships.
+  cardBlurb: "Maroon/white granny-square runner, rose motifs."
+  seoTitle: "Handmade Crochet Table Runner, Maroon Rose | Yarnkatha"
+  seoDescription: "Hand-crocheted maroon and white granny-square table runner with rose motifs, scalloped edging, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: yellow-fringed-shawl
+  title: "Golden Yellow Fringed Shawl"
+  sku: "SIG-2026-003"
+  tier: "signature"
+  price: 1800
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/scarf/yellow-fringed-shawl/hero.jpg"
+  images:
+    - "/products/scarf/yellow-fringed-shawl/hero.jpg"
+    - "/products/scarf/yellow-fringed-shawl/2.jpg"
+  description: |
+    A large lacy knit shawl in golden yellow, open filet-stitch body with a
+    scalloped border and long knotted pom-pom fringe. One piece, already
+    made — what you see is what ships.
+  cardBlurb: "Golden yellow lace shawl, pom-pom fringe."
+  seoTitle: "Handmade Crochet Shawl, Golden Yellow Fringed | Yarnkatha"
+  seoDescription: "Hand-crocheted golden yellow lace shawl with scalloped border and pom-pom fringe, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: teal-crochet-vest
+  title: "Teal Lace Baby Vest"
+  sku: "QS-2026-018"
+  tier: "quick-ship"
+  price: 1100
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/teal-crochet-vest/hero.jpg"
+  images:
+    - "/products/baby/teal-crochet-vest/hero.jpg"
+    - "/products/baby/teal-crochet-vest/2.jpg"
+  description: |
+    A sleeveless lace-stitch baby vest in teal, open shell-stitch body with
+    a scalloped hem. One piece, already made — what you see is what ships.
+  cardBlurb: "Teal lace-stitch sleeveless baby vest."
+  seoTitle: "Handmade Crochet Baby Vest, Teal Lace | Yarnkatha"
+  seoDescription: "Hand-crocheted teal lace-stitch sleeveless baby vest with scalloped hem, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: striped-fringe-poncho
+  title: "Striped Granny-Stitch Fringe Poncho"
+  sku: "SIG-2026-004"
+  tier: "signature"
+  price: 2400
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/scarf/striped-fringe-poncho/hero.jpg"
+  images:
+    - "/products/scarf/striped-fringe-poncho/hero.jpg"
+    - "/products/scarf/striped-fringe-poncho/2.jpg"
+  description: |
+    A granny-stitch poncho in white, maroon, brown, and tan stripes, with a
+    ribbed neckline and long knotted fringe along the hem. One piece,
+    already made — what you see is what ships.
+  cardBlurb: "Striped granny-stitch poncho, long fringe."
+  seoTitle: "Handmade Crochet Poncho, Striped Fringe | Yarnkatha"
+  seoDescription: "Hand-crocheted granny-stitch poncho in maroon, brown, and tan stripes with long knotted fringe, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: cream-orange-flower-doily
+  title: "Cream & Orange Flower Doily"
+  sku: "QS-2026-019"
+  tier: "quick-ship"
+  price: 350
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Cotton yarn"
+  heroImage: "/products/doily/cream-orange-flower-doily/hero.jpg"
+  images:
+    - "/products/doily/cream-orange-flower-doily/hero.jpg"
+    - "/products/doily/cream-orange-flower-doily/2.jpg"
+  description: |
+    A seven-petal crochet doily in cream with an orange scalloped edge and
+    starburst petal centres. One piece, already made — what you see is
+    what ships.
+  cardBlurb: "Cream flower doily, orange scalloped edge."
+  seoTitle: "Handmade Crochet Doily, Cream & Orange Flower | Yarnkatha"
+  seoDescription: "Hand-crocheted cream flower doily with orange scalloped edge and starburst petal centres, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: orange-red-tassel-doily
+  title: "Orange & Red Tasseled Sun Doily"
+  sku: "QS-2026-020"
+  tier: "quick-ship"
+  price: 380
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/doily/orange-red-tassel-doily/hero.jpg"
+  images:
+    - "/products/doily/orange-red-tassel-doily/hero.jpg"
+    - "/products/doily/orange-red-tassel-doily/2.jpg"
+  description: |
+    A sunburst crochet doily in orange with red pom-pom centres, ringed
+    with a full border of orange and red tassels. One piece, already made
+    — what you see is what ships.
+  cardBlurb: "Orange sunburst doily, red tassel border."
+  seoTitle: "Handmade Crochet Doily, Orange & Red Tassel | Yarnkatha"
+  seoDescription: "Hand-crocheted orange sunburst doily with red pom-pom centres and a tasseled border, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: rainbow-rose-doily
+  title: "Rainbow Doily with Crochet Rose"
+  sku: "QS-2026-021"
+  tier: "quick-ship"
+  price: 420
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/doily/rainbow-rose-doily/hero.jpg"
+  images:
+    - "/products/doily/rainbow-rose-doily/hero.jpg"
+    - "/products/doily/rainbow-rose-doily/2.jpg"
+  description: |
+    A multicolour pinwheel crochet doily in a black-netted base, with
+    rainbow spokes radiating from a central crochet rose. One piece,
+    already made — what you see is what ships.
+  cardBlurb: "Multicolour pinwheel doily, crochet rose centre."
+  seoTitle: "Handmade Crochet Doily, Rainbow with Rose | Yarnkatha"
+  seoDescription: "Hand-crocheted multicolour pinwheel doily with a central crochet rose, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
+
+- id: pink-cream-baby-bonnet
+  title: "Pink & Cream Baby Bonnet Set"
+  sku: "QS-2026-022"
+  tier: "quick-ship"
+  price: 250
+  status: "available"
+  leadTime: "Ships in 3-5 days"
+  materials: "Acrylic yarn"
+  heroImage: "/products/baby/pink-cream-baby-bonnet/hero.jpg"
+  images:
+    - "/products/baby/pink-cream-baby-bonnet/hero.jpg"
+    - "/products/baby/pink-cream-baby-bonnet/2.jpg"
+  description: |
+    A cream and pink baby bonnet with a striped pom-pom topknot, paired
+    with a matching cream bib trimmed in pink with tasseled ties. One
+    piece, already made — what you see is what ships.
+  cardBlurb: "Cream/pink baby bonnet with matching bib."
+  seoTitle: "Handmade Crochet Baby Bonnet Set, Pink & Cream | Yarnkatha"
+  seoDescription: "Hand-crocheted cream and pink baby bonnet with pom-pom topknot and matching tasseled bib, made in India."
+  careInstructions: "Hand wash cold, lay flat to dry, do not wring or bleach."
+  publishedAt: 2026-12-19
