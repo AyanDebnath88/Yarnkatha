@@ -1,0 +1,36 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ProductGrid from "../../../components/ProductGrid.astro";
+import { getCollection } from "astro:content";
+import { getCategory, categoryLabel, CATEGORY_BLURBS, sortCategories } from "../../../lib/categories";
+
+export async function getStaticPaths() {
+  const allProducts = await getCollection("products");
+  const slugs = sortCategories([...new Set(allProducts.map(getCategory))]);
+  return slugs.map((category) => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const allProducts = (await getCollection("products")).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+const products = allProducts.filter((p) => getCategory(p) === category);
+const label = categoryLabel(category!);
+---
+
+<Layout title={label} activePage="shop">
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-20 pt-16 sm:pt-24 pb-4" data-reveal>
+    <a href="/shop" class="eyebrow text-clay mb-4 inline-block hover:underline">&larr; All Categories</a>
+    <h1 class="h-serif text-5xl sm:text-6xl mb-4">{label}</h1>
+    {CATEGORY_BLURBS[category!] && <p class="text-ink-70 max-w-lg">{CATEGORY_BLURBS[category!]}</p>}
+  </div>
+
+  <ProductGrid
+    eyebrow="Available"
+    heading="All Pieces"
+    products={products}
+    emptyText="No pieces live in this category right now — check back soon."
+    columns={3}
+    cardSize="md"
+  />
+</Layout>

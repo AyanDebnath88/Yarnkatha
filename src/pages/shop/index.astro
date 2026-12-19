@@ -1,46 +1,61 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import ProductGrid from "../../components/ProductGrid.astro";
 import { getCollection } from "astro:content";
+import { getCategory, categoryLabel, CATEGORY_BLURBS, sortCategories } from "../../lib/categories";
 
 const allProducts = (await getCollection("products")).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
 );
-const signature = allProducts.filter((p) => p.data.tier === "signature");
-const quickShip = allProducts.filter((p) => p.data.tier === "quick-ship");
+
+const bySlug = new Map<string, typeof allProducts>();
+for (const product of allProducts) {
+  const slug = getCategory(product);
+  if (!bySlug.has(slug)) bySlug.set(slug, []);
+  bySlug.get(slug)!.push(product);
+}
+
+const categories = sortCategories([...bySlug.keys()]).map((slug) => {
+  const products = bySlug.get(slug)!;
+  return {
+    slug,
+    label: categoryLabel(slug),
+    blurb: CATEGORY_BLURBS[slug],
+    count: products.length,
+    coverImage: products[0].data.heroImage,
+  };
+});
 ---
 
 <Layout title="Shop" activePage="shop">
-  <div class="max-w-[1280px] mx-auto px-5 sm:px-20 pt-16 sm:pt-24 pb-4" data-reveal>
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-20 pt-16 sm:pt-24 pb-10 sm:pb-14" data-reveal>
     <p class="eyebrow text-clay mb-4">Shop</p>
     <h1 class="h-serif text-5xl sm:text-6xl mb-4">The Collection</h1>
     <p class="text-ink-70 max-w-lg">
-      Everything here is made by hand, in small batches. What you see is
-      what's actually finished and ready — no backorders, no fake countdowns.
+      Everything here is made by hand, in small batches. Pick a category to
+      browse — what you see is what's actually finished and ready.
     </p>
   </div>
 
-  <ProductGrid
-    id="signature"
-    eyebrow="Signature"
-    heading="Made-to-Order, Made to Last"
-    subcopy="Larger, made-to-take-time pieces — blankets, cardigans, bags."
-    products={signature}
-    emptyText="No signature pieces live right now — check back soon."
-    columns={2}
-    cardSize="lg"
-    ghost
-  />
-
-  <ProductGrid
-    id="quick-ship"
-    eyebrow="Quick-Ship"
-    heading="Ready to Go"
-    subcopy="Smaller pieces made between the big ones — coasters, keychains, amigurumi."
-    products={quickShip}
-    emptyText="No quick-ship pieces live right now — check back soon."
-    columns={3}
-    cardSize="md"
-    bg="stone"
-  />
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-20 pb-24 sm:pb-32">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
+      {categories.map(({ slug, label, blurb, count, coverImage }) => (
+        <a href={`/shop/category/${slug}`} class="group block" data-reveal>
+          <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-oat-2 relative shadow-[0_0_0_rgba(0,0,0,0)] group-hover:shadow-[0_18px_40px_-16px_rgba(42,36,32,0.35)] transition-shadow duration-300 ease-out">
+            <img
+              src={coverImage}
+              alt={label}
+              class="w-full h-full object-cover img-edge absolute inset-0 group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-ink/0 opacity-80 group-hover:opacity-90 transition-opacity duration-300 ease-out" />
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <h2 class="h-serif text-xl sm:text-2xl text-oat">{label}</h2>
+              <p class="text-oat/70 text-xs mt-1">{count} piece{count === 1 ? "" : "s"}</p>
+            </div>
+          </div>
+          {blurb && <p class="text-ink-70 text-sm mt-3">{blurb}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
 </Layout>
