@@ -37,7 +37,7 @@ const categories = sortCategories([...bySlug.keys()]).map((slug) => {
   </div>
 
   <div class="max-w-[1280px] mx-auto px-5 sm:px-20 pb-24 sm:pb-32">
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
       {categories.map(({ slug, label, blurb, count, coverImage }) => (
         <a href={`/shop/category/${slug}`} class="group block" data-reveal>
           <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-oat-2 relative shadow-[0_0_0_rgba(0,0,0,0)] group-hover:shadow-[0_18px_40px_-16px_rgba(42,36,32,0.35)] transition-shadow duration-300 ease-out">
@@ -47,10 +47,14 @@ const categories = sortCategories([...bySlug.keys()]).map((slug) => {
               class="w-full h-full object-cover img-edge absolute inset-0 group-hover:scale-[1.05] transition-transform duration-500 ease-out"
               loading="lazy"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-ink/0 opacity-80 group-hover:opacity-90 transition-opacity duration-300 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink from-5% via-ink/55 via-45% to-transparent to-85%" />
             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-              <h2 class="h-serif text-xl sm:text-2xl text-oat">{label}</h2>
-              <p class="text-oat/70 text-xs mt-1">{count} piece{count === 1 ? "" : "s"}</p>
+              <h2 class="h-serif text-xl sm:text-2xl text-oat leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,.4)]">
+                {label}
+              </h2>
+              <p class="text-oat/80 text-xs mt-1 [text-shadow:0_1px_4px_rgba(0,0,0,.4)]">
+                {count} piece{count === 1 ? "" : "s"}
+              </p>
             </div>
           </div>
           {blurb && <p class="text-ink-70 text-sm mt-3">{blurb}</p>}
